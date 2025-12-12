@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ultimate Machine Learning Roadmap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #020617; /* Slate 950 */
+            color: #e2e8f0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 4px;
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Timeline Line */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #3b82f6, #8b5cf6, #ec4899, #3b82f6);
+            z-index: 0;
+            border-radius: 2px;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Glassmorphism Card */
+        .roadmap-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .roadmap-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #ec4899);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .roadmap-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: rgba(139, 92, 246, 0.3);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+        }
+
+        .roadmap-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Phase Badge */
+        .phase-badge {
+            background: #0f172a;
+            box-shadow: 0 0 0 4px #0f172a, 0 0 20px rgba(59, 130, 246, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .phase-badge:hover {
+            box-shadow: 0 0 0 4px #0f172a, 0 0 30px rgba(236, 72, 153, 0.6);
+            transform: translate(-50%, -50%) scale(1.2) !important;
+        }
+
+        /* Animations */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Checklists */
+        .check-list li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: #94a3b8;
+        }
+        .check-list li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #60a5fa;
+            font-weight: bold;
+        }
+        .check-list strong {
+            color: #e2e8f0;
+        }
+
+        /* Background decorations */
+        .bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            z-index: -1;
+            animation: pulse 10s infinite alternate;
+        }
+        .glow-1 { top: -100px; left: -100px; background: #3b82f6; }
+        .glow-2 { bottom: -100px; right: -100px; background: #ec4899; }
+        .glow-3 { top: 40%; left: 40%; background: #8b5cf6; width: 400px; height: 400px; animation-delay: -5s;}
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.1; }
+            100% { transform: scale(1.2); opacity: 0.2; }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 30px;
+            }
+            .timeline-content {
+                margin-left: 70px !important;
+                margin-right: 0 !important;
+                padding-right: 0 !important;
+                width: calc(100% - 90px) !important;
+                text-align: left !important;
+            }
+            .timeline-dot {
+                left: 30px !important;
+            }
+            .left-card, .right-card {
+                left: 0 !important;
+                right: auto !important;
+            }
+            .mobile-justify-start {
+                justify-content: flex-start !important;
+            }
+            .mobile-text-left {
+                text-align: left !important;
+            }
+            .mobile-pl-0 {
+                padding-left: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
+
+    <!-- Header Section -->
+    <header class="py-24 text-center relative px-4">
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <div class="inline-block px-4 py-1.5 mb-6 rounded-full border border-slate-700 bg-slate-900/50 backdrop-blur-sm text-sm font-medium text-slate-300">
+                <i class="fas fa-rocket mr-2 text-pink-500"></i> Python Zero to Pro
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight leading-tight">
+                Master <span class="text-gradient">Machine Learning</span><br>
+                Step-by-Step
+            </h1>
+            <p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+                The detailed roadmap: What specifically to learn in Python at every stage of your Data Science journey.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#start" class="px-8 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold transition shadow-lg shadow-blue-900/50 flex items-center">
+                    Start Learning <i class="fas fa-arrow-down ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Timeline Section -->
+    <div id="start" class="container mx-auto px-4 pb-40 relative max-w-6xl">
+        <!-- The Vertical Line -->
+        <div class="timeline-line"></div>
+
+        <!-- PHASE 1: Foundations -->
+        <div class="relative mb-24 fade-in-section">
+            <div class="timeline-dot absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 top-0 w-12 h-12 rounded-full phase-badge flex items-center justify-center z-10 border-2 border-slate-700 text-blue-400 text-lg font-bold bg-slate-900">
+                <i class="fas fa-square-root-alt"></i>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-start justify-between w-full pt-6">
+                <div class="w-full md:w-5/12 mb-8 md:mb-0 md:pr-12 text-right timeline-content mobile-text-left">
+                    <h2 class="text-3xl font-bold text-white mb-2">The Foundation</h2>
+                    <p class="text-blue-400 font-mono text-sm mb-6">PYTHON BASICS • 4-6 WEEKS</p>
+                    
+                    <div class="roadmap-card p-6 rounded-2xl">
+                        <div class="flex items-start justify-end mobile-justify-start mb-4">
+                            <div class="bg-blue-500/10 p-3 rounded-lg">
+                                <i class="fab fa-python text-2xl text-blue-400"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-100 mb-3">Core Python & NumPy</h4>
+                        
+                        <div class="grid grid-cols-1 gap-6 text-left">
+                            <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700/50">
+                                <h6 class="text-blue-300 text-xs uppercase font-bold mb-3 border-b border-slate-700 pb-2">1. Language Basics</h6>
+                                <ul class="check-list">
+                                    <li><strong>Variables:</strong> Strings, Integers, Floats, Booleans.</li>
+                                    <li><strong>Data Structures:</strong> Lists (indexing, slicing), Dictionaries (keys, values), Sets, Tuples.</li>
+                                    <li><strong>Control Flow:</strong> `if/else`, `for` loops, `while` loops, list comprehensions.</li>
+                                    <li><strong>Functions:</strong> Parameters, `return`, lambda functions, `map()`, `filter()`.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700/50">
+                                <h6 class="text-blue-300 text-xs uppercase font-bold mb-3 border-b border-slate-700 pb-2">2. NumPy (Numerical Python)</h6>
+                                <ul class="check-list">
+                                    <li><strong>Arrays:</strong> `np.array()`, shapes, dimensions (1D vs 2D).</li>
+                                    <li><strong>Operations:</strong> Vectorization (no loops!), Broadcasting, Dot products.</li>
+                                    <li><strong>Indexing:</strong> Boolean masking (`arr[arr > 5]`).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-5/12 hidden md:block"></div>
+            </div>
+        </div>
+
+        <!-- PHASE 2: Data Analysis -->
+        <div class="relative mb-24 fade-in-section">
+            <div class="timeline-dot absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 top-0 w-12 h-12 rounded-full phase-badge flex items-center justify-center z-10 border-2 border-slate-700 text-purple-400 text-lg font-bold bg-slate-900">
+                <i class="fas fa-chart-pie"></i>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-start justify-between w-full pt-6">
+                <div class="w-full md:w-5/12 hidden md:block"></div>
+                <div class="w-full md:w-5/12 md:pl-12 timeline-content">
+                    <h2 class="text-3xl font-bold text-white mb-2">Data Mastery</h2>
+                    <p class="text-purple-400 font-mono text-sm mb-6">DATA WRANGLING • 4-5 WEEKS</p>
+                    
+                    <div class="roadmap-card p-6 rounded-2xl">
+                        <div class="flex items-start mb-4">
+                            <div class="bg-purple-500/10 p-3 rounded-lg">
+                                <i class="fas fa-database text-2xl text-purple-400"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-100 mb-3">Pandas & Visualization</h4>
+                        
+                        <div class="grid grid-cols-1 gap-6">
+                            <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700/50">
+                                <h6 class="text-purple-300 text-xs uppercase font-bold mb-3 border-b border-slate-700 pb-2">1. Pandas (The Workhorse)</h6>
+                                <ul class="check-list">
+                                    <li><strong>Core Objects:</strong> DataFrame & Series.</li>
+                                    <li><strong>Loading Data:</strong> `read_csv`, `read_excel`.</li>
+                                    <li><strong>Inspection:</strong> `df.head()`, `df.info()`, `df.describe()`, `df.isnull()`.</li>
+                                    <li><strong>Cleaning:</strong> `fillna()`, `dropna()`, `astype()`.</li>
+                                    <li><strong>Manipulation:</strong> `groupby()`, `pivot_table()`, `merge()` (joins), `concat()`.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700/50">
+                                <h6 class="text-purple-300 text-xs uppercase font-bold mb-3 border-b border-slate-700 pb-2">2. Visualization</h6>
+                                <ul class="check-list">
+                                    <li><strong>Matplotlib:</strong> Basic plots (`plt.plot`, `plt.scatter`), subplots.</li>
+                                    <li><strong>Seaborn:</strong> Statistical plots (`sns.histplot`, `sns.boxplot`, `sns.heatmap` for correlation).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 3: Classic ML -->
+        <div class="relative mb-24 fade-in-section">
+            <div class="timeline-dot absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 top-0 w-12 h-12 rounded-full phase-badge flex items-center justify-center z-10 border-2 border-slate-700 text-pink-400 text-lg font-bold bg-slate-900">
+                <i class="fas fa-brain"></i>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-start justify-between w-full pt-6">
+                <div class="w-full md:w-5/12 mb-8 md:mb-0 md:pr-12 text-right timeline-content mobile-text-left">
+                    <h2 class="text-3xl font-bold text-white mb-2">Machine Learning</h2>
+                    <p class="text-pink-400 font-mono text-sm mb-6">SCIKIT-LEARN • 6-8 WEEKS</p>
+                    
+                    <div class="roadmap-card p-6 rounded-2xl">
+                        <div class="flex items-start justify-end mobile-justify-start mb-4">
+                            <div class="bg-pink-500/10 p-3 rounded-lg">
+                                <i class="fas fa-cogs text-2xl text-pink-400"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-100 mb-3">Scikit-Learn Ecosystem</h4>
+                        
+                        <div class="grid grid-cols-1 gap-6 text-left">
+                            <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700/50">
+                                <h6 class="text-pink-300 text-xs uppercase font-bold mb-3 border-b border-slate-700 pb-2">1. The Workflow</h6>
+                                <ul class="check-list">
+                                    <li><strong>Preprocessing:</strong> `StandardScaler`, `MinMaxScaler`, `OneHotEncoder`, `LabelEncoder`.</li>
+                                    <li><strong>Split:</strong> `train_test_split`.</li>
+                                    <li><strong>Model API:</strong> The unified syntax: `.fit()`, `.predict()`.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700/50">
+                                <h6 class="text-pink-300 text-xs uppercase font-bold mb-3 border-b border-slate-700 pb-2">2. Key Algorithms & Tuning</h6>
+                                <ul class="check-list">
+                                    <li><strong>Models:</strong> `LinearRegression`, `LogisticRegression`, `RandomForestClassifier`, `KMeans`.</li>
+                                    <li><strong>Evaluation:</strong> `accuracy_score`, `mean_squared_error`, `confusion_matrix`, `classification_report`.</li>
+                                    <li><strong>Optimization:</strong> `GridSearchCV` to find best hyperparameters.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-5/12 hidden md:block"></div>
+            </div>
+        </div>
+
+        <!-- PHASE 4: Deep Learning -->
+        <div class="relative mb-24 fade-in-section">
+            <div class="timeline-dot absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 top-0 w-12 h-12 rounded-full phase-badge flex items-center justify-center z-10 border-2 border-slate-700 text-cyan-400 text-lg font-bold bg-slate-900">
+                <i class="fas fa-network-wired"></i>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-start justify-between w-full pt-6">
+                <div class="w-full md:w-5/12 hidden md:block"></div>
+                <div class="w-full md:w-5/12 md:pl-12 timeline-content">
+                    <h2 class="text-3xl font-bold text-white mb-2">Deep Learning</h2>
+                    <p class="text-cyan-400 font-mono text-sm mb-6">PYTORCH / TENSORFLOW • 8-10 WEEKS</p>
+                    
+                    <div class="roadmap-card p-6 rounded-2xl">
+                        <div class="flex items-start mb-4">
+                            <div class="bg-cyan-500/10 p-3 rounded-lg">
+                                <i class="fas fa-project-diagram text-2xl text-cyan-400"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-100 mb-3">Neural Networks Code</h4>
+                        
+                        <div class="grid grid-cols-1 gap-6">
+                            <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700/50">
+                                <h6 class="text-cyan-300 text-xs uppercase font-bold mb-3 border-b border-slate-700 pb-2">1. Core Concepts</h6>
+                                <ul class="check-list">
+                                    <li><strong>Tensors:</strong> Multi-dimensional arrays on GPU. `torch.tensor`.</li>
+                                    <li><strong>Autograd:</strong> Automatic differentiation (gradients).</li>
+                                    <li><strong>Data Loaders:</strong> `Dataset` class, `DataLoader` for batching.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700/50">
+                                <h6 class="text-cyan-300 text-xs uppercase font-bold mb-3 border-b border-slate-700 pb-2">2. Building Blocks</h6>
+                                <ul class="check-list">
+                                    <li><strong>Layers:</strong> `nn.Linear`, `nn.Conv2d` (CNN), `nn.LSTM` (RNN).</li>
+                                    <li><strong>Activation:</strong> `ReLU`, `Sigmoid`, `Softmax`.</li>
+                                    <li><strong>The Training Loop:</strong> Forward pass -> Loss calc -> Backward pass -> Optimizer step.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 5: MLOps -->
+        <div class="relative mb-24 fade-in-section">
+            <div class="timeline-dot absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 top-0 w-12 h-12 rounded-full phase-badge flex items-center justify-center z-10 border-2 border-slate-700 text-green-400 text-lg font-bold bg-slate-900">
+                <i class="fas fa-server"></i>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-start justify-between w-full pt-6">
+                <div class="w-full md:w-5/12 mb-8 md:mb-0 md:pr-12 text-right timeline-content mobile-text-left">
+                    <h2 class="text-3xl font-bold text-white mb-2">MLOps & Python</h2>
+                    <p class="text-green-400 font-mono text-sm mb-6">PRODUCTION CODE • 4-6 WEEKS</p>
+                    
+                    <div class="roadmap-card p-6 rounded-2xl">
+                        <div class="flex items-start justify-end mobile-justify-start mb-4">
+                            <div class="bg-green-500/10 p-3 rounded-lg">
+                                <i class="fas fa-shipping-fast text-2xl text-green-400"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-100 mb-3">Software Engineering</h4>
+                        
+                        <div class="grid grid-cols-1 gap-6 text-left">
+                            <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700/50">
+                                <h6 class="text-green-300 text-xs uppercase font-bold mb-3 border-b border-slate-700 pb-2">1. Python for Backend</h6>
+                                <ul class="check-list">
+                                    <li><strong>FastAPI:</strong> Creating API endpoints (`@app.get`, `@app.post`).</li>
+                                    <li><strong>Pydantic:</strong> Data validation and type hinting.</li>
+                                    <li><strong>Serialization:</strong> `pickle` or `joblib` to save/load models.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700/50">
+                                <h6 class="text-green-300 text-xs uppercase font-bold mb-3 border-b border-slate-700 pb-2">2. Environment & Git</h6>
+                                <ul class="check-list">
+                                    <li><strong>Virtual Envs:</strong> `venv`, `conda`, or `poetry`.</li>
+                                    <li><strong>Git:</strong> `commit`, `push`, `branches`.</li>
+                                    <li><strong>Docker:</strong> Writing a `Dockerfile` for your Python app.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-5/12 hidden md:block"></div>
+            </div>
+        </div>
+
+        <!-- PHASE 6: Advanced GenAI -->
+        <div class="relative mb-24 fade-in-section">
+            <div class="timeline-dot absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 top-0 w-12 h-12 rounded-full phase-badge flex items-center justify-center z-10 border-2 border-slate-700 text-yellow-400 text-lg font-bold bg-slate-900">
+                <i class="fas fa-magic"></i>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-start justify-between w-full pt-6">
+                <div class="w-full md:w-5/12 hidden md:block"></div>
+                <div class="w-full md:w-5/12 md:pl-12 timeline-content">
+                    <h2 class="text-3xl font-bold text-white mb-2">Generative AI</h2>
+                    <p class="text-yellow-400 font-mono text-sm mb-6">LLM LIBRARIES • ONGOING</p>
+                    
+                    <div class="roadmap-card p-6 rounded-2xl border-yellow-500/30">
+                        <div class="absolute inset-0 bg-yellow-500/5 pointer-events-none"></div>
+                        <div class="flex items-start mb-4 relative z-10">
+                            <div class="bg-yellow-500/10 p-3 rounded-lg">
+                                <i class="fas fa-sparkles text-2xl text-yellow-400"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-100 mb-3 relative z-10">Modern AI Stack</h4>
+                        
+                        <div class="grid grid-cols-1 gap-6 relative z-10">
+                            <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700/50">
+                                <h6 class="text-yellow-300 text-xs uppercase font-bold mb-3 border-b border-slate-700 pb-2">1. Hugging Face</h6>
+                                <ul class="check-list">
+                                    <li><strong>Transformers Library:</strong> `pipeline()`, `AutoModel`, `AutoTokenizer`.</li>
+                                    <li><strong>Hub:</strong> Downloading models and datasets.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700/50">
+                                <h6 class="text-yellow-300 text-xs uppercase font-bold mb-3 border-b border-slate-700 pb-2">2. Frameworks</h6>
+                                <ul class="check-list">
+                                    <li><strong>LangChain / LlamaIndex:</strong> Chains, Agents, Memory.</li>
+                                    <li><strong>Vector Stores:</strong> ChromaDB, Pinecone (storing embeddings).</li>
+                                    <li><strong>APIs:</strong> OpenAI API, Anthropic API integration.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-12 border-t border-slate-800 bg-slate-900/50">
+        <p class="text-slate-500 text-sm">
+            Keep learning. The field evolves every day.
+        </p>
+        <div class="flex justify-center gap-4 mt-4">
+            <a href="#" class="text-slate-400 hover:text-white transition"><i class="fab fa-github"></i></a>
+            <a href="#" class="text-slate-400 hover:text-white transition"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="text-slate-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
